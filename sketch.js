@@ -3,13 +3,12 @@ let cam;
 let resolution = 20;
 let n = 1;
 let rand = [];
+let device
 
-async function setup() {
-  device = await navigator.mediaDevices.enumerateDevices()
-  createCanvas(windowWidth, windowHeight);
 
-  //cam = createCapture(VIDEO);
-  let targetCamera = device[3]
+async function pre() {
+   device = await navigator.mediaDevices.enumerateDevices()
+   let targetCamera = device[3]
   cam = createCapture({
         audio: false,
         video: {
@@ -19,6 +18,14 @@ async function setup() {
   cam.hide();
   cam.size(width, height);
   go();
+}
+
+function setup() {
+ 
+  createCanvas(windowWidth, windowHeight);
+pre()
+  //cam = createCapture(VIDEO);
+ 
   frameRate(60);
   ui();
   //console.log(cam._events)
@@ -47,6 +54,7 @@ function draw() {
 
   let stepCount = 255/sliderStep.value()//((sin(n)+1)*(255/2));
   let waveStrength = 0;
+  if (cam) {
   cam.loadPixels();
 
 //size = cam.width / resolution;
@@ -77,6 +85,7 @@ function draw() {
 
     cam.updatePixels();
     image(cam, 0, 0, width, height);
+  }
   }
   // rand.unshift(rand[rand.length])
   // rand.splice(rand.length, 1)
